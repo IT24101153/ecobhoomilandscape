@@ -5,7 +5,7 @@ import { defineConfig } from 'vite'
 export default defineConfig({
   plugins: [react()],
   build: {
-    // admin.html is served at /admin
-    rolldownOptions: { input: ['index.html', 'admin.html'] },
+    // admin.html is served at /admin, thank-you.html follows a booking
+    rolldownOptions: { input: ['index.html', 'admin.html', 'thank-you.html'] },
   },
 })

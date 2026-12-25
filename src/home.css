@@ -171,8 +171,6 @@ figcaption strong { display: block; color: var(--ink); font-weight: 500; }
 .form-end { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; }
 .form-end > div { flex: 1; min-width: 220px; }
 .notice { margin: 0; animation: fade 600ms var(--ease); }
-.check { display: inline-block; width: 26px; margin-right: 8px; vertical-align: -7px; border-radius: 50%; background: var(--green); }
-.check path { fill: none; stroke: #fff; stroke-width: 2; stroke-dasharray: 1; animation: draw 700ms 250ms var(--ease) backwards; }
 
 /* Footer */
 footer { overflow: clip; background: var(--forest); color: #fff; }
@@ -253,3 +251,10 @@ footer address a { padding-block: 6px; }
   *, ::before, ::after, ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; transition: none !important; }
   [data-reveal]:not([data-reveal='in']) { opacity: 1; translate: none; }
 }
+
+/* Thank you page */
+.thanks { display: grid; place-content: center; justify-items: center; gap: 24px; min-height: 100svh; padding-block: 48px; text-align: center; }
+.thanks .tree { width: 110px; color: var(--green); }
+.thanks > p { max-width: 34ch; color: var(--muted); font-size: 1.25rem; }
+.thanks .call { margin-top: 0; }
+.thanks .call a { margin-inline: auto; }

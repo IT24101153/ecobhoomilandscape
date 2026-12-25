@@ -3,8 +3,6 @@ import { invalidFields, whatsappLink } from './booking.js'
 import { SERVICES, todayISO } from './business.js'
 import Field from './Field.jsx'
 
-const API_URL = import.meta.env.VITE_APPOINTMENT_API_URL
-
 export default function BookingForm({ t, service, onServiceChange }) {
   const [invalid, setInvalid] = useState([])
   const [status, setStatus] = useState('idle')
@@ -24,36 +22,29 @@ export default function BookingForm({ t, service, onServiceChange }) {
       return
     }
 
-    const whatsapp = whatsappLink(booking)
-    setLink(whatsapp)
-    if (!API_URL) {
-      window.open(whatsapp, '_blank', 'noopener')
-      setStatus('whatsapp')
-      return
-    }
-
+    setLink(whatsappLink(booking))
     setStatus('sending')
     try {
-      const response = await fetch(API_URL, {
+      const response = await fetch('https://api.web3forms.com/submit', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(booking),
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          access_key: import.meta.env.VITE_WEB3FORMS_KEY,
+          subject: `New booking: ${booking.service}, ${booking.date}`,
+          from_name: 'Eco Bhoomi website',
+          ...booking,
+        }),
       })
-      if (!response.ok) throw new Error(`Appointment API returned ${response.status}`)
+      if (!response.ok) throw new Error(`Web3Forms returned ${response.status}`)
       form.reset()
       onServiceChange('')
-      setStatus('sent')
+      setStatus('idle')
+      window.location.assign('/thank-you.html')
     } catch (err) {
       console.error(err)
       setStatus('failed')
     }
   }
-
-  const whatsappAnchor = (label) => (
-    <a href={link} target="_blank" rel="noopener noreferrer">
-      {label}
-    </a>
-  )
 
   return (
     <form className="booking-form" onSubmit={submit} noValidate>
@@ -88,25 +79,16 @@ export default function BookingForm({ t, service, onServiceChange }) {
       <Field label={text.message} name="message" as="textarea" rows="4" className="wide" placeholder={text.messageHint} />
       <div className="wide form-end">
         <button className="btn" disabled={status === 'sending'}>
-          {status === 'sending' ? text.sending : API_URL ? text.submit : text.submitWhatsapp}
+          {status === 'sending' ? text.sending : text.submit}
         </button>
         <div role="status">
-          {status === 'whatsapp' && (
-            <p className="notice">
-              {text.whatsappOpened} {whatsappAnchor(text.openWhatsapp)}
-            </p>
-          )}
-          {status === 'sent' && (
-            <p className="notice">
-              <svg className="check" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M5 12.5l4.5 4.5L19 7.5" pathLength="1" />
-              </svg>
-              {text.sent}
-            </p>
-          )}
           {status === 'failed' && (
             <p className="notice field-error">
-              {text.failed} {whatsappAnchor(text.sendWhatsapp)}.
+              {text.failed}{' '}
+              <a href={link} target="_blank" rel="noopener noreferrer">
+                {text.sendWhatsapp}
+              </a>
+              .
             </p>
           )}
         </div>

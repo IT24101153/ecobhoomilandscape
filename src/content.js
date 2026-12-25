@@ -57,11 +57,7 @@ export const content = {
       message: 'Message (optional)',
       messageHint: 'Tell us a little about your garden',
       submit: 'Book visit',
-      submitWhatsapp: 'Send booking on WhatsApp',
       sending: 'Sending…',
-      whatsappOpened: 'Press send in WhatsApp to finish your booking. Not open?',
-      openWhatsapp: 'Open WhatsApp',
-      sent: 'Your request is sent. We will call you to confirm the visit.',
       failed: 'Your booking was not sent. Try again, or',
       sendWhatsapp: 'send it on WhatsApp',
     },
@@ -72,6 +68,9 @@ export const content = {
       service: 'Please choose a service.',
       date: 'Please choose today or a later date.',
     },
+    thanksTitle: 'Thank you!',
+    thanksText: 'We have your request and will contact you soon to confirm the visit.',
+    backHome: 'Back to home',
     areas: 'Kegalle, Ruwanwella, Mawanella, Warakapola, Rambukkana and nearby areas',
     note: 'Photos under Our work are our own projects. Pictures under Services are illustrations.',
   },
@@ -132,11 +131,7 @@ export const content = {
       message: 'පණිවිඩය (අත්‍යවශ්‍ය නැත)',
       messageHint: 'ඔබේ ගෙවත්ත ගැන ටිකක් කියන්න',
       submit: 'වෙන් කරගන්න',
-      submitWhatsapp: 'WhatsApp හරහා යවන්න',
       sending: 'යවමින්…',
-      whatsappOpened: 'වෙන් කිරීම අවසන් කිරීමට WhatsApp හි send ඔබන්න. විවෘත වුණේ නැද්ද?',
-      openWhatsapp: 'WhatsApp විවෘත කරන්න',
-      sent: 'ඔබේ ඉල්ලීම යැව්වා. දිනය තහවුරු කිරීමට අපි ඔබට කතා කරන්නම්.',
       failed: 'ඔබේ ඉල්ලීම යැවුණේ නැහැ. නැවත උත්සාහ කරන්න, නැත්නම්',
       sendWhatsapp: 'WhatsApp හරහා යවන්න',
     },
@@ -147,7 +142,18 @@ export const content = {
       service: 'කරුණාකර සේවාවක් තෝරන්න.',
       date: 'කරුණාකර අද හෝ ඉදිරි දිනයක් තෝරන්න.',
     },
+    thanksTitle: 'ස්තුතියි!',
+    thanksText: 'ඔබේ ඉල්ලීම අපට ලැබුණා. දිනය තහවුරු කිරීමට අපි ඉක්මනින් ඔබව සම්බන්ධ කරගන්නම්.',
+    backHome: 'මුල් පිටුවට',
     areas: 'කෑගල්ල, රුවන්වැල්ල, මාවනැල්ල, වරකාපොළ, රඹුක්කන සහ අවට ප්‍රදේශ',
     note: 'අපේ වැඩ යටතේ ඇත්තේ අපේම ව්‍යාපෘති. සේවා යටතේ ඇති පින්තූර නිදර්ශන පමණි.',
   },
+}
+
+export function savedLang() {
+  try {
+    return localStorage.getItem('lang') === 'si' ? 'si' : 'en'
+  } catch {
+    return 'en' // storage can be blocked
+  }
 }

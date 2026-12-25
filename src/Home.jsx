@@ -8,7 +8,7 @@ import sideLawn from './assets/work/side-lawn.webp'
 import soilPreparation from './assets/work/soil-preparation.webp'
 import BookingForm from './BookingForm.jsx'
 import { COMPANY, FACEBOOK, PHONE, PHONE_LINK, WHATSAPP } from './business.js'
-import { content } from './content.js'
+import { content, savedLang } from './content.js'
 import Header from './Header.jsx'
 import './home.css'
 import Process from './Process.jsx'
@@ -17,14 +17,6 @@ import Tree from './Tree.jsx'
 
 // Same order as content.work
 const workImages = [shadedLawn, interlockDriveway, sideLawn, soilPreparation, layingInterlocks]
-
-function savedLang() {
-  try {
-    return localStorage.getItem('lang') === 'si' ? 'si' : 'en'
-  } catch {
-    return 'en' // storage can be blocked
-  }
-}
 
 // Each word animates on its own; --i sets its turn.
 const Words = ({ text }) =>

@@ -9,19 +9,10 @@ npm test
 npm run build   # output in dist/
 ```
 
-## Appointment API
+## Bookings
 
-Copy `.env.example` to `.env` and set `VITE_APPOINTMENT_API_URL`, then rebuild. The form sends a JSON `POST`:
+The form sends each booking to [Web3Forms](https://web3forms.com), which emails it to the address the access key was created with. The visitor then sees `/thank-you.html`. If sending fails, the form offers WhatsApp with the details filled in.
 
-```json
-{
-  "name": "", "phone": "", "location": "", "service": "",
-  "date": "YYYY-MM-DD", "time": "Morning | Afternoon", "message": ""
-}
-```
-
-Any 2xx response counts as success. If the API is on another domain, it must allow this site with CORS.
-Validate the fields again in the API. The URL is public, so never put a secret key in it.
-Until the URL is set, the form opens WhatsApp with the details filled in.
+The access key is the `VITE_WEB3FORMS_KEY` environment variable. Locally, copy `.env.example` to `.env.local` and fill it in. On Vercel, add it under Settings > Environment Variables, then redeploy: it is read at build time. The key ends up in the public page, which Web3Forms allows.
 
 All page text, English and Sinhala, is in `src/content.js`. Business details are in `src/business.js`. Project photos are in `src/assets/work`.

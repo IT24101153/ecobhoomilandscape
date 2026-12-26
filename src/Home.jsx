@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react'
-import { flushSync } from 'react-dom'
 import leaf from './assets/leaf.webp'
 import interlockDriveway from './assets/work/interlock-driveway.webp'
 import layingInterlocks from './assets/work/laying-interlocks.webp'
@@ -8,9 +7,10 @@ import sideLawn from './assets/work/side-lawn.webp'
 import soilPreparation from './assets/work/soil-preparation.webp'
 import BookingForm from './BookingForm.jsx'
 import { COMPANY, FACEBOOK, PHONE, PHONE_LINK, WHATSAPP } from './business.js'
-import { content, savedLang } from './content.js'
+import { content } from './content.js'
 import Header from './Header.jsx'
 import './home.css'
+import Pricing from './Pricing.jsx'
 import Process from './Process.jsx'
 import Services from './Services.jsx'
 import Tree from './Tree.jsx'
@@ -28,13 +28,17 @@ const Words = ({ text }) =>
     </span>
   ))
 
-export default function Home() {
-  const [lang, setLang] = useState(savedLang)
+export default function Home({ lang }) {
   const [service, setService] = useState('')
   const t = content[lang]
 
   useEffect(() => {
     document.documentElement.lang = lang
+    try {
+      localStorage.setItem('lang', lang)
+    } catch {
+      // storage can be blocked, the thank-you page is then in English
+    }
   }, [lang])
 
   // Elements marked data-reveal animate in once, the first time they are seen.
@@ -52,24 +56,13 @@ export default function Home() {
     return () => observer.disconnect()
   }, [])
 
-  function changeLang(next) {
-    if (next === lang) return
-    try {
-      localStorage.setItem('lang', next)
-    } catch {
-      // storage can be blocked, the choice then lasts for this visit
-    }
-    if (document.startViewTransition) document.startViewTransition(() => flushSync(() => setLang(next)))
-    else setLang(next)
-  }
-
   return (
     <>
       <a className="skip-link" href="#main">
         {t.skip}
       </a>
       <span id="top" />
-      <Header t={t} lang={lang} onLangChange={changeLang} />
+      <Header t={t} lang={lang} />
 
       <main id="main">
         <section className="hero">
@@ -77,7 +70,7 @@ export default function Home() {
           <div className="hero-inner">
             <Tree className="grow" />
             <div className="hero-text">
-              <h1 key={lang}>
+              <h1>
                 <Words text={t.headline} />
               </h1>
               <div className="hero-side">
@@ -124,6 +117,7 @@ export default function Home() {
         </section>
 
         <Services t={t} onBook={setService} />
+        <Pricing t={t} />
         <Process t={t} />
 
         <section id="book" className="section container booking">

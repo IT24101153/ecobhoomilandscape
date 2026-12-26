@@ -1,7 +1,7 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { PHONE, PHONE_LINK } from './business.js'
-import { content, savedLang } from './content.js'
+import { content, homePath, savedLang } from './content.js'
 import './index.css'
 import './home.css'
 import Tree from './Tree.jsx'
@@ -20,7 +20,7 @@ createRoot(document.getElementById('root')).render(
         {t.callUs}
         <a href={PHONE_LINK}>{PHONE}</a>
       </p>
-      <a className="btn" href="/">
+      <a className="btn" href={homePath(lang)}>
         {t.backHome}
       </a>
     </main>

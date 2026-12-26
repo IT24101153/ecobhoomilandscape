@@ -1,12 +1,16 @@
-import { useState } from 'react'
+import { useState, useSyncExternalStore } from 'react'
 import { invalidFields, whatsappLink } from './booking.js'
 import { SERVICES, todayISO } from './business.js'
 import Field from './Field.jsx'
+
+const noSubscription = () => () => {}
 
 export default function BookingForm({ t, service, onServiceChange }) {
   const [invalid, setInvalid] = useState([])
   const [status, setStatus] = useState('idle')
   const [link, setLink] = useState('')
+  // Browser only: the page's HTML is made at build time, on an earlier day.
+  const today = useSyncExternalStore(noSubscription, todayISO, () => undefined)
   const text = t.form
   const error = (field) => invalid.includes(field) && t.errors[field]
 
@@ -62,7 +66,7 @@ export default function BookingForm({ t, service, onServiceChange }) {
         ))}
         <option value="Full garden">{text.fullGarden}</option>
       </Field>
-      <Field label={text.date} name="date" type="date" min={todayISO()} error={error('date')} />
+      <Field label={text.date} name="date" type="date" min={today} error={error('date')} />
       <fieldset className="field">
         <legend>{text.time}</legend>
         <div className="choices">

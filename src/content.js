@@ -1,13 +1,17 @@
 // All visible text on the public page. Arrays keep the same order in both languages.
 export const content = {
   en: {
+    seo: {
+      title: 'Garden Landscaping in Kegalle | Eco Bhoomi Landscaping',
+      description: 'Grass turfing, interlock paving, ornamental stones and plants for home gardens in Kegalle, Ruwanwella, Mawanella, Warakapola and Rambukkana.',
+    },
     skip: 'Skip to content',
     nav: { work: 'Work', services: 'Services', process: 'Process' },
     book: 'Book a visit',
     menu: 'Menu',
     language: 'Language',
-    headline: 'We turn bare soil into finished gardens.',
-    intro: 'Lawns, interlock paving, stones and plants for homes across Kegalle District.',
+    headline: 'Garden landscaping in Kegalle',
+    intro: 'We turn bare soil into finished gardens. Lawns, interlock paving, stones and plants for homes across Kegalle District.',
     statement:
       'Every garden starts as a patch of soil. We level it, lay the grass, set the stones and plant the trees. All you have to do is step outside.',
     workTitle: 'Our work',
@@ -31,6 +35,10 @@ export const content = {
       ['Live foliage', 'Green, leafy plants to fill shaded corners and soften boundary walls.', ['Leafy plants', 'Shaded areas']],
     ],
     bookService: 'Book this service',
+    pricingTitle: 'Prices',
+    pricingIntro: 'Starting prices. After we visit, your quotation gives the full total in writing.',
+    priceFrom: { sqft: 'From {price} per sq ft', item: 'From {price} each' },
+    priceAsk: 'By quotation',
     processTitle: 'From first visit to finished garden',
     steps: [
       ['We visit and measure', 'Pick a day, morning or afternoon. We come to your garden, measure it and listen to what you want.'],
@@ -75,13 +83,17 @@ export const content = {
     note: 'Photos under Our work are our own projects. Pictures under Services are illustrations.',
   },
   si: {
+    seo: {
+      title: 'කෑගල්ලේ ගෙවතු අලංකරණය | Eco Bhoomi Landscaping',
+      description: 'කෑගල්ල, රුවන්වැල්ල, මාවනැල්ල, වරකාපොළ සහ රඹුක්කන නිවාස සඳහා තණකොළ ඇල්ලීම, ඉන්ටලොක්, විසිතුරු ගල් සහ පැළ.',
+    },
     skip: 'අන්තර්ගතයට යන්න',
     nav: { work: 'වැඩ', services: 'සේවා', process: 'ක්‍රියාවලිය' },
     book: 'වෙන් කරගන්න',
     menu: 'මෙනුව',
     language: 'භාෂාව',
-    headline: 'හිස් බිමක් ලස්සන ගෙවත්තක් කරමු.',
-    intro: 'කෑගල්ල දිස්ත්‍රික්කයේ නිවාස සඳහා තණකොළ, ඉන්ටලොක්, ගල් සහ පැළ.',
+    headline: 'කෑගල්ලේ ගෙවතු අලංකරණය',
+    intro: 'හිස් බිමක් ලස්සන ගෙවත්තක් කරමු. කෑගල්ල දිස්ත්‍රික්කයේ නිවාස සඳහා තණකොළ, ඉන්ටලොක්, ගල් සහ පැළ.',
     statement:
       'හැම ගෙවත්තක්ම පටන් ගන්නේ හිස් බිමකින්. අපි පොළොව ලෙවල් කර, තණකොළ අල්ලා, ගල් අතුරා, ගස් සිටුවනවා. ඔබට තියෙන්නේ එළියට බහින්න විතරයි.',
     workTitle: 'අපේ වැඩ',
@@ -105,6 +117,10 @@ export const content = {
       ['කොළ පැළ', 'සෙවණ ඇති තැන් සහ තාප්ප අසල පිරවීමට කොළ පැළ.', ['කොළ පැළ', 'සෙවණ ඇති තැන්']],
     ],
     bookService: 'මෙම සේවාව වෙන් කරගන්න',
+    pricingTitle: 'මිල ගණන්',
+    pricingIntro: 'මේ ආරම්භක මිල ගණන්. අපි ඇවිත් බැලූ පසු මුළු මුදල ලිඛිතව දෙනවා.',
+    priceFrom: { sqft: 'වර්ග අඩියකට {price} සිට', item: 'එකක් {price} සිට' },
+    priceAsk: 'මිල විමසන්න',
     processTitle: 'පළමු පැමිණීමේ සිට නිම වූ ගෙවත්ත දක්වා',
     steps: [
       ['අපි ඇවිත් මනිනවා', 'උදේ හෝ සවස, ඔබට පහසු දවසක් තෝරන්න. අපි ගෙවත්තට ඇවිත් මැන, ඔබේ අදහස් අසනවා.'],
@@ -150,6 +166,9 @@ export const content = {
   },
 }
 
+export const homePath = (lang) => (lang === 'en' ? '/' : `/${lang}`)
+
+// The thank-you page has one address, so it uses the language of the last visited page.
 export function savedLang() {
   try {
     return localStorage.getItem('lang') === 'si' ? 'si' : 'en'

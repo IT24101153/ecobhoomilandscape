@@ -52,8 +52,8 @@ export default function Process({ t }) {
         </p>
       ))}
     </div>,
-    <img key="ground" src={soilPreparation} alt="" />,
-    <img key="finish" src={interlockDriveway} alt="" />,
+    <img key="ground" src={soilPreparation} alt="" loading="lazy" />,
+    <img key="finish" src={interlockDriveway} alt="" loading="lazy" />,
   ]
 
   return (
